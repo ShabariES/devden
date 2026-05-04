@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIL'S DEN - THE ARCHITECT'S CLOSET</title>
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Studio Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary); z-index: 99999; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease;">
+        <div style="font-family: 'Syncopate', sans-serif; font-size: 2rem; color: white; animation: pulse 1.5s infinite;">LOADING...</div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-close" id="mobileMenuClose"><i data-lucide="x"></i></div>
+        <div class="mobile-menu-links">
+            <a href="#home" class="mobile-link">HOME</a>
+            <a href="#collection" class="mobile-link">COLLECTION</a>
+            <a href="#tshirts" class="mobile-link">T-SHIRTS</a>
+            <a href="#hoodies" class="mobile-link">HOODIES</a>
+            <a href="#shirts" class="mobile-link">SHIRTS</a>
+            <a href="#studio" class="mobile-link">STUDIO</a>
+        </div>
+    </div>
+
+    <div class="master-container">
+        <!-- Side Navigation -->
+        <nav class="side-bar">
+            <div class="logo-main"><i data-lucide="zap"></i></div>
+            <div class="side-socials">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">Facebook</a>
+            </div>
+            <div class="side-footer" id="mobileMenuToggle" style="cursor: pointer;">
+                <i data-lucide="menu"></i>
+            </div>
+        </nav>
+
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-tools">
+                <i data-lucide="search" id="openSearchBtn" style="cursor: pointer;"></i>
+                <div class="cart-icon-container" id="wishlist-icon" style="cursor: pointer;">
+                    <i data-lucide="heart"></i>
+                    <span id="wishlist-count" style="display: none; position: absolute; top: -8px; right: -8px; background: #fff; color: var(--primary); font-size: 0.6rem; font-weight: 900; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">0</span>
+                </div>
+                <div class="cart-icon-container" id="openCart">
+                    <i data-lucide="shopping-bag"></i>
+                    <span id="cartCount">0</span>
+                </div>
+            </div>
+
+            <div class="nav-links-wrap">
+                <a href="index.html">Home</a>
+                <div class="nav-dropdown">
+                    <a href="#collection" class="dropdown-toggle">Collection <i data-lucide="chevron-down" style="width: 12px; display: inline-block; vertical-align: middle;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#tshirts">T-Shirts</a>
+                        <a href="#hoodies">Hoodies</a>
+                        <a href="#shirts">Shirts</a>
+                    </div>
+                </div>
+                <a href="#studio">Studio</a>
+                <div id="userProfileArea" style="display: flex; align-items: center; gap: 15px;">
+                    <a href="registration.html" id="joinBtn" style="background: rgba(0,0,0,0.3); color: #fff; padding: 10px 25px; border-radius: 50px; font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; transition: 0.3s; border: 1px solid rgba(255,255,255,0.2);">JOIN THE ELITE</a>
+                    <div id="userDisplay" style="display: none; align-items: center; gap: 12px; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2);">
+                        <span id="userName" style="font-weight: 700; font-size: 0.75rem; letter-spacing: 1px; color: #fff;"></span>
+                        <a href="dashboard.html" id="dashLink" style="background: #fff; color: var(--primary); padding: 6px 15px; border-radius: 50px; font-weight: 700; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;">DASHBOARD</a>
+                        <button id="logoutBtn" style="background: transparent; border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-weight: 900; font-size: 0.65rem; padding: 0 5px; transition: 0.3s;">LOGOUT</button>
+                    </div>
+                </div>
+                <a href="#admin" id="admin-link" style="display: none; color: #fff; font-weight: 900; font-size: 0.7rem; text-transform: uppercase; opacity: 0.6;">Admin</a>
+            </div>
+        </header>
+
+        <!-- The 3D Beats Style Hero -->
+        <section class="hero-3d" id="home">
+            <div class="hero-large-text">DEVIL</div>
+            
+            <div class="hero-content-left">
+                <h2>ELITE EDITION / 2024</h2>
+                <h1>RED <span>ARCHITECT</span></h1>
+                <div class="hero-price-line">
+                    <button class="btn-luxury">GET YOURS NOW</button>
+                    <span class="hero-price">₹899.00</span>
+                </div>
+            </div>
+
+            <div class="hero-image-wrap">
+                <img src="assets/hero_main.png" alt="Elite Edition" id="hero3DImg" class="floating-anim">
+            </div>
+
+            <!-- Pre-view Overlap Card -->
+            <div class="beats-preview-card reveal">
+                <div class="preview-img" style="background-image: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300');"></div>
+                <div class="preview-info">
+                    <h4>NEXT GEN DROPS</h4>
+                    <p>Experience the architectural fit that defines the future of streetwear.</p>
+                    <a href="#collection">VIEW SERIES</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Shop by Category -->
+        <section class="section-categories" id="collection" style="background: var(--primary); color: white;">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="line-pill" style="background: white;"></div>
+                        <span style="font-family: 'Syncopate'; font-size: 0.7rem; font-weight: 900; letter-spacing: 3px; display: block; margin-bottom: 10px; color: rgba(255,255,255,0.7);">CATEGORY</span>
+                        <h2 style="color: white; font-family: 'Syncopate', sans-serif; font-size: 3rem; line-height: 1.1;">The Architect's Choice</h2>
+                        <p style="margin-top: 15px; opacity: 0.8; font-size: 1.1rem; font-weight: 300; letter-spacing: 1px;">Explore our curated divisions of elite fashion, tailored for the shadows.</p>
+                    </div>
+                </div>
+
+                <div class="category-grid">
+                    <div class="cat-card reveal">
+                        <img src="assets/tshirt.jpg" alt="T-Shirts">
+                        <div class="cat-info">
+                            <h3>T-SHIRTS</h3>
+                            <p>32 ITEMS</p>
+                            <a href="#tshirts" class="cat-link">DISCOVER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-card reveal">
+                        <img src="assets/hoodie.jpg" alt="Hoodies">
+                        <div class="cat-info">
+                            <h3>HOODIES</h3>
+                            <p>24 ITEMS</p>
+                            <a href="#hoodies" class="cat-link">DISCOVER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-card reveal">
+                        <img src="assets/shirt.jpg" alt="Shirts">
+                        <div class="cat-info">
+                            <h3>LUXURY SHIRTS</h3>
+                            <p>15 ITEMS</p>
+                            <a href="#shirts" class="cat-link">DISCOVER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="cat-card reveal">
+                        <img src="assets/printed.jpg" alt="Printed">
+                        <div class="cat-info">
+                            <h3>PRINTED TEES</h3>
+                            <p>19 ITEMS</p>
+                            <a href="#printed" class="cat-link">DISCOVER <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS SECTION (Teelabs Logic) -->
+        <section class="section-how-it-works" id="how-it-works">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="line-pill" style="background: var(--primary);"></div>
+                        <h2 style="color: var(--black);">Why Choose Us?</h2>
+                        <p style="margin-top: 10px; color: var(--gray-800);">Quality You Can Trust, Every Time.</p>
+                    </div>
+                </div>
+                <div class="features-grid">
+                    <div class="icon-box reveal">
+                        <div class="icon-box-icon"><i data-lucide="shield-check"></i></div>
+                        <h4>Quality You Can Trust</h4>
+                        <p>We use premium fabrics and advanced printing techniques to ensure long-lasting, vibrant, and professional results every time.</p>
+                    </div>
+                    <div class="icon-box reveal">
+                        <div class="icon-box-icon"><i data-lucide="package"></i></div>
+                        <h4>Order Any Quantity</h4>
+                        <p>Order as little as one piece or as many as you need—no minimums, no setup fees, total freedom.</p>
+                    </div>
+                    <div class="icon-box reveal">
+                        <div class="icon-box-icon"><i data-lucide="truck"></i></div>
+                        <h4>Quick Dispatch</h4>
+                        <p>Get your custom apparel delivered quickly with our efficient production and lightning-fast dispatch.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- T-SHIRTS SECTION -->
+        <section class="section-rebel" id="tshirts" style="padding: 100px 0;">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div><div class="line-pill" style="background: white;"></div><h2 style="color: white;">Essential T-Shirts</h2></div>
+                </div>
+                <div class="rebel-grid">
+                    <!-- Product 1 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="card-badge">EXCLUSIVE</div>
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1527719327859-c6ce80353573?w=800&q=80">
+                        </div>
+                        <div class="rebel-info">
+                            <h3>Onyx Core Tee</h3>
+                            <div class="rebel-price">₹449</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-ts1" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts1" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts1" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts1" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="ts1" data-name="Onyx Core Tee" data-price="449" data-img="https://images.unsplash.com/photo-1527719327859-c6ce80353573?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Ghost White Heavy</h3>
+                            <div class="rebel-price">₹449</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-ts2" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts2" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts2" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts2" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="ts2" data-name="Ghost White Heavy" data-price="449" data-img="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Slate Minimalist</h3>
+                            <div class="rebel-price">₹449</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-ts3" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts3" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts3" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts3" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="ts3" data-name="Slate Minimalist" data-price="449" data-img="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Arctic Box Fit</h3>
+                            <div class="rebel-price">₹449</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-ts4" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts4" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts4" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-ts4" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="ts4" data-name="Arctic Box Fit" data-price="449" data-img="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOODIES SECTION -->
+        <section class="section-rebel" id="hoodies" style="padding: 100px 0;">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div><div class="line-pill" style="background: white;"></div><h2 style="color: white;">Premium Hoodies</h2></div>
+                </div>
+                <div class="rebel-grid">
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Stealth Black Hoodie</h3>
+                            <div class="rebel-price">₹999</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-h1" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h1" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h1" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h1" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="h1" data-name="Stealth Black Hoodie" data-price="999" data-img="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Crimson Core Hoodie</h3>
+                            <div class="rebel-price">₹999</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-h2" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h2" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h2" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h2" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="h2" data-name="Crimson Core Hoodie" data-price="999" data-img="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Shadow Tech Pullover</h3>
+                            <div class="rebel-price">₹1,199</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-h3" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h3" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h3" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h3" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="h3" data-name="Shadow Tech Pullover" data-price="1199" data-img="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1513789178607-be5002eaadee?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Urban Nomad Zip</h3>
+                            <div class="rebel-price">₹1,299</div>
+                            <div class="rebel-size-wrap">
+                                <div class="size-selection">
+                                    <label class="size-chip"><input type="radio" name="size-h4" value="S"><span>S</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h4" value="M"><span>M</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h4" value="L"><span>L</span></label>
+                                    <label class="size-chip"><input type="radio" name="size-h4" value="XL"><span>XL</span></label>
+                                </div>
+                            </div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="h4" data-name="Urban Nomad Zip" data-price="1299" data-img="https://images.unsplash.com/photo-1513789178607-be5002eaadee?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHIRTS SECTION -->
+        <section class="section-rebel" id="shirts" style="padding: 100px 0;">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div><div class="line-pill" style="background: white;"></div><h2 style="color: white;">Luxury Shirts</h2></div>
+                </div>
+                <div class="rebel-grid">
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1596755094514-f87034a26efc?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Oxford White Classic</h3><div class="rebel-price">₹799</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="sh1" data-name="Oxford White" data-price="799" data-img="https://images.unsplash.com/photo-1596755094514-f87034a26efc?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Raven Black Formal</h3><div class="rebel-price">₹799</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="sh2" data-name="Raven Black Formal" data-price="799" data-img="https://images.unsplash.com/photo-1598033129183-c4f50c7176c8?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1563630423918-b58f07336ac9?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Elite Navy Check</h3><div class="rebel-price">₹849</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="sh3" data-name="Elite Navy Check" data-price="849" data-img="https://images.unsplash.com/photo-1563630423918-b58f07336ac9?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80"></div>
+                        <div class="rebel-info">
+                            <h3>Stealth Grey Linen</h3><div class="rebel-price">₹899</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="sh4" data-name="Stealth Grey Linen" data-price="899" data-img="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=300">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINTED TEES SECTION -->
+        <section class="section-rebel" id="printed" style="background: var(--primary); color: #fff; padding: 100px 0;">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="section-head reveal">
+                    <div><div class="line-pill" style="background: white;"></div><h2 style="color: white;">Architectural Prints</h2></div>
+                </div>
+                <div class="rebel-grid">
+                    <!-- Item 97 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/jan2.jpeg" alt="Jana Nayagan"></div>
+                        <div class="rebel-info">
+                            <h3>Jana Nayagan - V1</h3><div class="rebel-price">₹469</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p97" data-name="Jana Nayagan V1" data-price="469" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/jan2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 98 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap">
+                            <div class="wishlist-btn"><i data-lucide="heart"></i></div>
+                            <img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/v2.jpeg" alt="Jana Nayagan"></div>
+                        <div class="rebel-info">
+                            <h3>Jana Nayagan - V2</h3><div class="rebel-price">₹469</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p98" data-name="Jana Nayagan V2" data-price="469" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/v2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 99 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/m2.jpeg" alt="Mankatha"></div>
+                        <div class="rebel-info">
+                            <h3>Mankatha Special</h3><div class="rebel-price">₹469</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p99" data-name="Mankatha Special" data-price="469" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/m2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 100 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/ak2.jpeg" alt="Racing"></div>
+                        <div class="rebel-info">
+                            <h3>Ajith Kumar - Racing</h3><div class="rebel-price">₹469</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span><span>XXL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p100" data-name="AK Racing" data-price="469" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/ak2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 101 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c2.jpeg" alt="Chainsaw"></div>
+                        <div class="rebel-info">
+                            <h3>Denji - Chainsaw V1</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p101" data-name="Denji V1" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 102 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c3.jpeg" alt="Chainsaw"></div>
+                        <div class="rebel-info">
+                            <h3>Denji - Chainsaw V2</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p102" data-name="Denji V2" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c3.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 104 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c5.jpeg" alt="Power"></div>
+                        <div class="rebel-info">
+                            <h3>Power - Chainsaw</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebit-outline add-to-cart-btn" data-id="p104" data-name="Power Chainsaw" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/c5.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 106 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/d2.jpeg" alt="Rengoku"></div>
+                        <div class="rebel-info">
+                            <h3>Kyojuro Rengoku</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p106" data-name="Rengoku Tee" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/d2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 107 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/d3.jpeg" alt="Tanjiro"></div>
+                        <div class="rebel-info">
+                            <h3>Tanjiro Kamado</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p107" data-name="Tanjiro Tee" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/d3.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 110 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/g2.jpeg" alt="Goku"></div>
+                        <div class="rebel-info">
+                            <h3>Saiyan - Ultra Black</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p110" data-name="Saiyan Black" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/g2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 114 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/u2.jpeg" alt="Itachi"></div>
+                        <div class="rebel-info">
+                            <h3>Uchiha Itachi</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p114" data-name="Itachi Tee" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/u2.jpeg">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Item 116 -->
+                    <div class="rebel-card reveal">
+                        <div class="rebel-img-wrap"><img src="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/Gemini_Generated_Image_2ix6ps2ix6ps2ix6.png" alt="AirBlue"></div>
+                        <div class="rebel-info">
+                            <h3>AirBlue - Lara</h3><div class="rebel-price">₹459</div>
+                            <div class="rebel-size-wrap"><div class="size-circles"><span>S</span><span>M</span><span class="active">L</span><span>XL</span></div></div>
+                            <div class="rebel-actions">
+                                <button class="btn-rebel-outline add-to-cart-btn" data-id="p116" data-name="AirBlue Lara" data-price="459" data-img="https://raw.githubusercontent.com/ShabariES/OkayBruh/main/Gemini_Generated_Image_2ix6ps2ix6ps2ix6.png">ADD TO CART</button>
+                                <button class="btn-rebel-solid buy-now-btn">BUY NOW</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             DEAL OF THE DAY SECTION
+             ============================================ -->
+        <section class="section-deal" id="deal-of-the-day">
+            <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 40px;">
+                <div class="deal-head reveal">
+                    <div class="line-pill" style="background: var(--primary); margin: 0 auto 20px;"></div>
+                    <h2>DEAL OF THE DAY</h2>
+                    <p>Grab your elite gear before the offer ends.</p>
+                </div>
+                
+                <div class="haru-countdown reveal" id="dealCountdown">
+                    <div class="countdown-item">
+                        <span class="countdown-digits" id="cd-days">00</span>
+                        <span class="countdown-label">DAYS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-digits" id="cd-hours">00</span>
+                        <span class="countdown-label">HOURS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-digits" id="cd-minutes">00</span>
+                        <span class="countdown-label">MINS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-digits" id="cd-seconds">00</span>
+                        <span class="countdown-label">SECS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             CUSTOMIZATION STUDIO SECTION
+             ============================================ -->
+        <section class="section-studio" id="studio" style="background: var(--primary);">
+            <div class="studio-container">
+                <div class="section-head reveal">
+                    <div style="color: white;">
+                        <div class="line-pill" style="background: white;"></div>
+                        <h2 style="color: white;">Customization Studio</h2>
+                        <p style="margin-top: 10px; opacity: 0.8;">Design your path. Create your own masterpiece.</p>
+                    </div>
+                </div>
+
+                <div class="studio-layout">
+                    <!-- Left: Designer Canvas -->
+                    <div class="studio-viewport reveal" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2);">
+                        <div class="studio-preview" id="studio-preview">
+                            <img id="preview-image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=1200&q=80" class="preview-image">
+                            
+                            <div class="design-workspace" id="design-workspace">
+                                <!-- Image Layer -->
+                                <div class="draggable-element custom-image-canvas" id="custom-image-layer" style="display: none;">
+                                    <img id="uploaded-image-preview">
+                                    <div class="resizer resizer-tl"></div>
+                                    <div class="resizer resizer-tr"></div>
+                                    <div class="resizer resizer-bl"></div>
+                                    <div class="resizer resizer-br"></div>
+                                </div>
+
+                                <!-- Text Layer -->
+                                <div class="draggable-element custom-text-canvas" id="custom-text">
+                                    <span>DHONI</span>
+                                    <div class="resizer resizer-tl"></div>
+                                    <div class="resizer resizer-tr"></div>
+                                    <div class="resizer resizer-bl"></div>
+                                    <div class="resizer resizer-br"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Designer Controls -->
+                    <div class="studio-controls reveal" style="background: white; padding: 40px; border-radius: 20px;">
+                        <div class="control-group">
+                            <label>Product Base</label>
+                            <select id="product-type" class="studio-select">
+                                <option value="tshirt">Classic T-Shirt</option>
+                                <option value="baggy">Baggy Fit</option>
+                                <option value="oversized">Oversized Pro</option>
+                                <option value="jersey">Sports Jersey</option>
+                                <option value="sweater">Premium Sweater</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Logo / Artwork</label>
+                            <div class="studio-upload-zone" id="studio-upload-zone">
+                                <i data-lucide="upload-cloud"></i>
+                                <p>Drop logo or click to upload</p>
+                                <input type="file" id="image-upload-input" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Custom Text</label>
+                            <input type="text" id="custom-text-input" placeholder="Type message..." class="studio-input" value="DHONI">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Brand Colors</label>
+                            <div class="color-grid">
+                                <div class="color-swatch active" data-color="#000000" style="background: #000;"></div>
+                                <div class="color-swatch" data-color="#FFFFFF" style="background: #FFF; border: 1px solid #ddd;"></div>
+                                <div class="color-swatch" data-color="#D41B1B" style="background: #D41B1B;"></div>
+                                <div class="color-swatch" data-color="#FFD700" style="background: #FFD700;"></div>
+                                <div class="color-swatch" data-color="#1E90FF" style="background: #1E90FF;"></div>
+                                <div class="color-swatch" data-color="#32CD32" style="background: #32CD32;"></div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Typography</label>
+                            <div class="font-list">
+                                <div class="font-item active" data-font="'Syncopate', sans-serif" style="font-family: 'Syncopate';">Syncopate</div>
+                                <div class="font-item" data-font="'Space Grotesk', sans-serif" style="font-family: 'Space Grotesk';">Grotesk</div>
+                                <div class="font-item" data-font="'Outfit', sans-serif" style="font-family: 'Outfit';">Outfit</div>
+                                <div class="font-item" data-font="'Impact', sans-serif" style="font-family: 'Impact';">Impact</div>
+                            </div>
+                        </div>
+
+                        <div class="studio-actions">
+                            <button class="btn-studio-solid" id="add-custom-to-cart">
+                                <i data-lucide="shopping-bag"></i> Add to Cart - ₹469
+                            </button>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="btn-studio-outline" id="reset-customization">Reset Design</button>
+                                <button class="btn-studio-outline" id="share-design-email">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ADMIN PANEL SECTION (Ported from OKAYBRUH) -->
+        <section id="admin" class="section admin-panel" style="display: none; padding: 100px 0; background: #f9f9f9;">
+            <div class="container" style="max-width: 1400px;">
+                <div class="admin-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid #000; padding-bottom: 20px;">
+                    <div>
+                        <h2 style="font-family: 'Syncopate', sans-serif; font-size: 2rem; margin: 0;">ADMIN COMMAND CENTER</h2>
+                        <div class="live-pulse" style="display: flex; align-items: center; gap: 8px; color: #10b981; font-weight: 700; font-size: 0.8rem; margin-top: 5px;">
+                            <span class="pulse-dot" style="width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span> REAL-TIME DATA ACTIVE
+                        </div>
+                    </div>
+                    <button class="btn-studio-outline" id="backToStoreBtn">EXIT TO STORE</button>
+                </div>
+
+                <!-- Admin Stats Grid -->
+                <div class="admin-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                    <div class="stat-card" style="background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                        <h3 style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">TOTAL REVENUE</h3>
+                        <div class="value" style="font-size: 2.2rem; font-weight: 900; font-family: 'Syncopate';">₹42,890</div>
+                        <div class="change" style="color: #10b981; font-size: 0.8rem; margin-top: 5px;">+12.5% from last month</div>
+                    </div>
+                    <div class="stat-card" style="background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                        <h3 style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">ACTIVE ORDERS</h3>
+                        <div class="value" style="font-size: 2.2rem; font-weight: 900; font-family: 'Syncopate';">154</div>
+                        <div class="change" style="color: #10b981; font-size: 0.8rem; margin-top: 5px;">24 pending dispatch</div>
+                    </div>
+                    <div class="stat-card" style="background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+                        <h3 style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">LIVE VISITORS</h3>
+                        <div class="value" id="liveVisitorCount" style="font-size: 2.2rem; font-weight: 900; font-family: 'Syncopate';">32</div>
+                        <div class="change" style="color: #3b82f6; font-size: 0.8rem; margin-top: 5px;">Real-time traffic</div>
+                    </div>
+                </div>
+
+                <div class="admin-tabs" style="display: flex; gap: 30px; border-bottom: 1px solid #ddd; margin-bottom: 30px;">
+                    <div class="admin-tab active" data-tab="orders" style="padding: 15px 0; cursor: pointer; font-weight: 700; border-bottom: 3px solid #000;">ORDERS</div>
+                    <div class="admin-tab" data-tab="inventory" style="padding: 15px 0; cursor: pointer; font-weight: 700; color: #888;">INVENTORY</div>
+                    <div class="admin-tab" data-tab="analytics" style="padding: 15px 0; cursor: pointer; font-weight: 700; color: #888;">ANALYTICS</div>
+                </div>
+
+                <div class="admin-tab-content active" id="orders-tab">
+                    <div style="background: #fff; border-radius: 15px; overflow: hidden; border: 1px solid #eee;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead style="background: #fdfdfd; border-bottom: 1px solid #eee;">
+                                <tr>
+                                    <th style="padding: 20px;">ORDER ID</th>
+                                    <th style="padding: 20px;">CUSTOMER</th>
+                                    <th style="padding: 20px;">AMOUNT</th>
+                                    <th style="padding: 20px;">STATUS</th>
+                                    <th style="padding: 20px;">ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #f9f9f9;">
+                                    <td style="padding: 20px; font-weight: 700;">#ELITE-8821</td>
+                                    <td style="padding: 20px;">Sankaran M.</td>
+                                    <td style="padding: 20px;">₹2,490</td>
+                                    <td style="padding: 20px;"><span style="background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">PAID</span></td>
+                                    <td style="padding: 20px;"><button class="btn-studio-outline" style="padding: 8px 15px; font-size: 0.7rem;">VIEW</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" id="inventory-tab" style="display: none;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        <!-- Mock Inventory Items -->
+                        <div style="background: #fff; padding: 20px; border-radius: 15px; border: 1px solid #eee; display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 60px; height: 60px; background: #eee; border-radius: 10px;"></div>
+                            <div style="flex: 1;">
+                                <h4 style="font-size: 0.9rem; margin-bottom: 5px;">CLASSIC OVERSIZED TEE</h4>
+                                <p style="font-size: 0.8rem; color: #888;">Stock: 45 units</p>
+                            </div>
+                            <button class="btn-studio-outline" style="padding: 5px 10px; font-size: 0.7rem;">RESTOCK</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-tab-content" id="analytics-tab" style="display: none;">
+                    <div style="background: #fff; padding: 40px; border-radius: 15px; border: 1px solid #eee; text-align: center;">
+                        <i data-lucide="bar-chart-2" style="width: 64px; height: 64px; color: #ddd; margin-bottom: 20px;"></i>
+                        <h3>ANALYTICS ENGINE</h3>
+                        <p style="color: #888;">Sales trends and customer demographic data is loading...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section" style="padding: 100px 40px; background: #000; border-top: 1px solid #111;">
+            <div class="section-head reveal" style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-family: 'Syncopate', sans-serif;">CUSTOMER VERDICTS</h2>
+                <div style="display: flex; justify-content: center; gap: 5px; color: #ffcc00; margin-top: 15px;">
+                    <i data-lucide="star" fill="#ffcc00"></i>
+                    <i data-lucide="star" fill="#ffcc00"></i>
+                    <i data-lucide="star" fill="#ffcc00"></i>
+                    <i data-lucide="star" fill="#ffcc00"></i>
+                    <i data-lucide="star" fill="#ffcc00"></i>
+                    <span style="color: #fff; margin-left: 10px; font-weight: 700;">4.9/5 (2.4k REVIEWS)</span>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+                <div style="background: #0a0a0a; padding: 30px; border-radius: 20px; border: 1px solid #111;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="font-weight: 900; color: #fff;">SATHISH K.</span>
+                        <div style="color: #ffcc00; font-size: 0.8rem;"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                    </div>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">"The oversized fit is actually perfect. Usually, brands get it wrong, but the architectural lines on this tee are insane."</p>
+                    <div style="margin-top: 20px; font-size: 0.7rem; color: #555;">VERIFIED BUYER • 2 DAYS AGO</div>
+                </div>
+                <div style="background: #0a0a0a; padding: 30px; border-radius: 20px; border: 1px solid #111;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="font-weight: 900; color: #fff;">ANANYA R.</span>
+                        <div style="color: #ffcc00; font-size: 0.8rem;"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                    </div>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">"Ordered the custom hoodie with my name. The 3D embroidery quality is unlike anything I've seen at this price point."</p>
+                    <div style="margin-top: 20px; font-size: 0.7rem; color: #555;">VERIFIED BUYER • 1 WEEK AGO</div>
+                </div>
+                <div style="background: #0a0a0a; padding: 30px; border-radius: 20px; border: 1px solid #111;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span style="font-weight: 900; color: #fff;">VIKRAM S.</span>
+                        <div style="color: #ffcc00; font-size: 0.8rem;"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+                    </div>
+                    <p style="opacity: 0.6; font-size: 0.9rem; line-height: 1.6;">"Fast delivery and premium packaging. The brand really lives up to the 'Architect' name."</p>
+                    <div style="margin-top: 20px; font-size: 0.7rem; color: #555;">VERIFIED BUYER • 5 DAYS AGO</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section" style="padding: 100px 40px; background: #111; color: #fff; text-align: center;">
+            <div class="container" style="max-width: 600px;">
+                <h2 style="font-family: 'Syncopate', sans-serif; margin-bottom: 15px;">JOIN THE ELITE</h2>
+                <p style="opacity: 0.6; margin-bottom: 30px;">Subscribe for exclusive drops and architectural insights.</p>
+                <div class="newsletter-form" style="display: flex; gap: 10px; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);">
+                    <input type="email" placeholder="ENTER YOUR EMAIL" style="flex: 1; background: transparent; border: none; padding: 15px 25px; color: #fff; outline: none; font-family: 'Outfit';">
+                    <button style="background: #fff; color: #000; border: none; padding: 15px 35px; border-radius: 50px; font-weight: 900; cursor: pointer; font-family: 'Syncopate'; font-size: 0.7rem;">JOIN</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges Section -->
+        <section class="trust-section" style="padding: 40px; border-top: 1px solid #222; background: #000;">
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 40px; opacity: 0.5;">
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 700; color: #fff;">
+                    <i data-lucide="shield-check"></i> SECURE PAYMENTS
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 700; color: #fff;">
+                    <i data-lucide="truck"></i> EXPRESS DISPATCH
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 700; color: #fff;">
+                    <i data-lucide="refresh-cw"></i> EASY EXCHANGES
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 700; color: #fff;">
+                    <i data-lucide="award"></i> PREMIUM QUALITY
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Section -->
+        <section class="marquee-section">
+            <div class="marquee-track">
+                <div class="marquee-text">T-SHIRT PRINTING FOR EVERYONE • ORDER ANY QUANTITY • QUICK DISPATCH • PREMIUM QUALITY • NEXT GEN DROPS •</div>
+                <div class="marquee-text">T-SHIRT PRINTING FOR EVERYONE • ORDER ANY QUANTITY • QUICK DISPATCH • PREMIUM QUALITY • NEXT GEN DROPS •</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="padding: 100px 40px; background: #000; color: #fff;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 80px;">
+                <div><h2 style="font-family: 'Syncopate'; margin-bottom: 20px;">DEVIL'S DEN</h2><p style="opacity: 0.5;">Institutional-grade streetwear for the architectural elite.</p></div>
+                <div><h4>STORE</h4><p>COLLECTION</p><p>STUDIO</p></div>
+                <div><h4>LEGAL</h4><p>PRIVACY</p><p>TERMS</p></div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- WhatsApp and Call Floating Icons -->
+    <div class="float-container">
+        <a href="tel:6369035633" class="float-btn call" title="Call Us"><i data-lucide="phone"></i></a>
+        <a href="https://wa.me/916369035633" target="_blank" class="float-btn whatsapp" title="WhatsApp Us"><i data-lucide="message-circle"></i></a>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-close" id="searchClose"><i data-lucide="x"></i></div>
+        <div class="search-inner">
+            <input type="text" placeholder="SEARCH ELITE APPAREL..." id="searchInput">
+            <div class="search-line"></div>
+            <div class="search-results-container" id="searchResults" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 30px; max-height: 60vh; overflow-y: auto; padding: 20px;">
+                <!-- Results injected here with premium card style -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="cart-drawer" id="wishlistDrawer" style="right: -500px; background: #0d0d0d; border-left: 1px solid rgba(255,255,255,0.05);">
+        <div class="cart-header" style="background: var(--primary); color: #fff;">
+            <h3 style="font-family: 'Syncopate', sans-serif; font-size: 0.9rem; letter-spacing: 2px;">FAVORITES</h3>
+            <button id="closeWishlist" title="Close Wishlist" style="background: none; border: none; color: #fff; cursor: pointer;">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div id="wishlistItems" style="flex: 1; overflow-y: auto; padding: 25px;">
+            <div style="text-align: center; padding: 50px 20px; color: rgba(255,255,255,0.4);">
+                <i data-lucide="heart" style="width: 48px; height: 48px; margin-bottom: 15px; opacity: 0.2;"></i>
+                <p style="font-family: 'Syncopate'; font-size: 0.7rem; letter-spacing: 1px;">Empty Archive</p>
+                <p style="font-size: 0.8rem; margin-top: 10px; font-weight: 300;">Your elite selection is currently empty.</p>
+                <button class="btn-rebel-solid" id="startShoppingWishlist" style="margin-top: 30px; width: 100%;" onclick="document.getElementById('wishlistDrawer').style.right = '-500px'">EXPLORE COLLECTION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top" title="Back to Top"><i data-lucide="arrow-up"></i></button>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>YOUR BAG</h3>
+            <button id="closeCart" title="Close Cart">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <div class="shipping-nudge" id="shippingNudge">
+            <p>Spend <span>₹999</span> more for FREE SHIPPING</p>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div id="cartItems" style="flex: 1; overflow-y: auto; padding: 25px;"></div>
+
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>SUBTOTAL</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="btn-checkout" id="fullOrderBtn">
+                CHECKOUT NOW <i data-lucide="arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-card payment-modal">
+            <button id="modalClose" class="modal-close-btn">&times;</button>
+            
+            <!-- Stepper Header -->
+            <div class="checkout-stepper">
+                <div class="step active" id="stepIndicator1">
+                    <div class="step-num">1</div>
+                    <span>Method</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="stepIndicator2">
+                    <div class="step-num">2</div>
+                    <span>Details</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="stepIndicator3">
+                    <div class="step-num">3</div>
+                    <span>Finish</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Select Payment Method -->
+            <div id="checkoutStep1">
+                <div class="modal-head">
+                    <h2>COMPLETE YOUR PURCHASE</h2>
+                    <p>Select your preferred payment method to proceed.</p>
+                </div>
+                <div class="payment-methods-grid">
+                    <div class="method-card active" data-method="upi">
+                        <i data-lucide="smartphone"></i>
+                        <div class="method-info">
+                            <h3>UPI Payment</h3>
+                            <p>Pay using any UPI app</p>
+                        </div>
+                    </div>
+                    <div class="method-card" data-method="card">
+                        <i data-lucide="credit-card"></i>
+                        <div class="method-info">
+                            <h3>Credit/Debit Card</h3>
+                            <p>Pay with your card</p>
+                        </div>
+                    </div>
+                    <div class="method-card" data-method="netbank">
+                        <i data-lucide="landmark"></i>
+                        <div class="method-info">
+                            <h3>Net Banking</h3>
+                            <p>Pay via net banking</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-studio-outline" id="cancelCheckout">BACK TO SHOP</button>
+                    <button class="btn-checkout" id="goToStep2">NEXT <i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Shipping & Payment Details (UPI Example) -->
+            <div id="checkoutStep2" style="display: none;">
+                <div class="modal-body scrollable-modal">
+                    <div class="pay-section-title">Shipping Details</div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="orderName" placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div class="input-row split">
+                        <div class="input-group">
+                            <label>Phone Number *</label>
+                            <input type="text" id="orderPhone" placeholder="Enter your phone">
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="orderEmail" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Complete Address *</label>
+                        <textarea id="orderAddress" placeholder="House number, street, city, state, PIN code"></textarea>
+                    </div>
+
+                    <div class="payment-detail-box">
+                        <div class="pay-section-title">Scan QR Code to Pay</div>
+                        <div class="qr-placeholder">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=minnursankaran-1@okhdfcbank&pn=DevilsDen&am=0" alt="QR Code">
+                            <p>Scan this QR code with any UPI app</p>
+                        </div>
+                        <div class="upi-id-box">
+                            <p>Or Pay Using UPI ID</p>
+                            <div class="id-display">minnursankaran-1@okhdfcbank</div>
+                        </div>
+
+                        <div class="upload-zone" id="screenshotUpload">
+                            <i data-lucide="upload-cloud"></i>
+                            <p>Upload Payment Screenshot</p>
+                            <span>Click or drag your payment screenshot here</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-studio-outline" id="backToStep1">BACK</button>
+                    <button class="btn-checkout" id="finalSubmitBtn">CONFIRM PAYMENT</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Success -->
+            <div id="checkoutStep3" style="display: none;">
+                <div class="modal-success">
+                    <div class="success-icon"><i data-lucide="check-circle-2"></i></div>
+                    <h2>ORDER RECEIVED</h2>
+                    <p>Your elite apparel is being prepared.</p>
+                    <div class="order-id" id="orderIdDisplay">Ref ID: ELITE-00000</div>
+                    
+                    <!-- Order Summary Box (OKAYBRUH Style) -->
+                    <div style="background: #f5f5f5; border-radius: 12px; padding: 20px; margin: 25px 0; text-align: left;">
+                        <h4 style="font-size: 0.8rem; letter-spacing: 1px; color: #888; margin-bottom: 10px;">ORDER SUMMARY</h4>
+                        <div id="orderSummaryText" style="font-family: monospace; font-size: 0.8rem; color: #333; line-height: 1.5; white-space: pre-wrap; max-height: 150px; overflow-y: auto;"></div>
+                        <button class="btn-studio-outline" id="copyOrderSummary" style="width: 100%; margin-top: 15px; padding: 10px;">
+                            <i data-lucide="copy" style="width: 14px; vertical-align: middle; margin-right: 5px;"></i> COPY SUMMARY
+                        </button>
+                    </div>
+
+                    <button class="btn-checkout" onclick="location.reload()">BACK TO STORE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal-content quick-view-content" style="max-width: 1000px; width: 90%; background: #fff; border-radius: 30px; overflow: hidden; display: flex; flex-direction: row; position: relative;">
+            <div class="modal-close" id="closeQuickView" style="position: absolute; top: 20px; right: 20px; z-index: 10; cursor: pointer; color: #000; background: rgba(255,255,255,0.8); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i data-lucide="x"></i></div>
+            <div class="qv-image-side" style="flex: 1; background: #f5f5f5;">
+                <img id="qv-img" src="" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="qv-info-side" style="flex: 1; padding: 60px; color: #000;">
+                <div class="qv-breadcrumb" style="font-size: 0.7rem; color: #999; margin-bottom: 20px; font-weight: 700;">COLLECTION / ESSENTIALS</div>
+                <h2 id="qv-name" style="font-family: 'Syncopate', sans-serif; font-size: 1.8rem; margin-bottom: 10px;">PRODUCT NAME</h2>
+                <div id="qv-price" style="font-size: 1.5rem; font-weight: 900; color: #000; margin-bottom: 30px;">₹0</div>
+                <p style="opacity: 0.6; line-height: 1.8; margin-bottom: 40px;">Crafted from 100% heavy-weight cotton. Designed with an architectural silhouette that maintains its structure even after multiple washes.</p>
+                
+                <div style="margin-bottom: 30px;">
+                    <label style="font-weight: 900; font-size: 0.7rem; display: block; margin-bottom: 15px;">SELECT SIZE</label>
+                    <div class="size-selection qv-sizes" style="display: flex; gap: 10px;">
+                        <label class="size-chip"><input type="radio" name="qv-size" value="S"><span>S</span></label>
+                        <label class="size-chip"><input type="radio" name="qv-size" value="M"><span>M</span></label>
+                        <label class="size-chip"><input type="radio" name="qv-size" value="L"><span>L</span></label>
+                        <label class="size-chip"><input type="radio" name="qv-size" value="XL"><span>XL</span></label>
+                    </div>
+                </div>
+
+                <button class="btn-rebel-solid" id="qv-add-btn" style="width: 100%; padding: 20px; border-radius: 50px; background: #000; color: #fff;">ADD TO BAG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutOverlay">
+        <div class="modal-content checkout-content" style="max-width: 600px; width: 95%; background: #fff; padding: 50px; border-radius: 30px; color: #000; position: relative;">
+            <div class="modal-close" id="closeCheckout" style="position: absolute; top: 20px; right: 20px; cursor: pointer; color: #000;"><i data-lucide="x"></i></div>
+            
+            <div id="checkout-step-1">
+                <h2 style="font-family: 'Syncopate', sans-serif; margin-bottom: 30px;">SHIPPING</h2>
+                <div style="display: grid; gap: 15px;">
+                    <input type="text" placeholder="FULL NAME" style="padding: 15px; border: 1px solid #eee; border-radius: 10px;">
+                    <input type="email" placeholder="EMAIL" style="padding: 15px; border: 1px solid #eee; border-radius: 10px;">
+                    <input type="text" placeholder="ADDRESS" style="padding: 15px; border: 1px solid #eee; border-radius: 10px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="text" placeholder="CITY" style="padding: 15px; border: 1px solid #eee; border-radius: 10px;">
+                        <input type="text" placeholder="PINCODE" style="padding: 15px; border: 1px solid #eee; border-radius: 10px;">
+                    </div>
+                    <button class="btn-rebel-solid" id="nextToPayment" style="width: 100%; margin-top: 20px; background: #000; color: #fff;">CONTINUE TO PAYMENT</button>
+                </div>
+            </div>
+
+            <div id="checkout-step-2" style="display: none;">
+                <h2 style="font-family: 'Syncopate', sans-serif; margin-bottom: 30px;">PAYMENT</h2>
+                <div style="display: grid; gap: 15px;">
+                    <label style="display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #eee; border-radius: 10px; cursor: pointer;">
+                        <input type="radio" name="pay" checked> UPI / GPAY
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 15px; padding: 15px; border: 1px solid #eee; border-radius: 10px; cursor: pointer;">
+                        <input type="radio" name="pay"> CASH ON DELIVERY
+                    </label>
+                </div>
+                <div style="background: #f9f9f9; padding: 20px; border-radius: 10px; margin-top: 30px;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 900;"><span>TOTAL AMOUNT</span><span id="final-total">₹0</span></div>
+                </div>
+                <button class="btn-rebel-solid" id="completeOrder" style="width: 100%; margin-top: 20px; background: #000; color: #fff;">PLACE ORDER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="main.js"></script>
+    <!-- Sticky Mobile Action Bar -->
+    <div class="mobile-sticky-action" style="position: fixed; bottom: 0; left: 0; width: 100%; background: #000; padding: 15px 20px; border-top: 1px solid #222; display: none; z-index: 1000; justify-content: space-between; align-items: center; backdrop-filter: blur(10px);">
+        <div>
+            <div style="font-weight: 900; color: #fff; font-size: 0.9rem;">ELITE ARCHITECT TEE</div>
+            <div style="color: var(--primary); font-weight: 700;">₹899</div>
+        </div>
+        <button class="add-to-cart-btn" data-id="sticky-mobile" data-name="ELITE ARCHITECT TEE" data-price="899" style="padding: 12px 25px; border-radius: 50px;">ADD TO BAG</button>
+    </div>
+
+    <style>
+        @media (max-width: 768px) {
+            .mobile-sticky-action { display: flex !important; }
+            footer { padding-bottom: 100px !important; }
+        }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+        .modal-overlay.active { display: flex; }
+    </style>
+
+    <script src="studio.js"></script>
+</body>
+</html>

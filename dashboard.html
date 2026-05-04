@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIL'S DEN - Personal Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #d41b1b;
+            --secondary: #8b0000;
+            --black: #0a0a0a;
+            --white: #ffffff;
+        }
+
+        body { background: #0d0d0d; color: #fff; font-family: 'Outfit', sans-serif; }
+        .dash-container { display: flex; min-height: 100vh; }
+        
+        .dash-sidebar { width: 280px; background: #000; color: #fff; padding: 40px; display: flex; flex-direction: column; border-right: 1px solid rgba(255,255,255,0.05); }
+        .dash-logo { font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: 60px; color: var(--primary); letter-spacing: 2px; }
+        .dash-nav { flex: 1; }
+        .dash-nav-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; color: rgba(255,255,255,0.4); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .dash-nav-item:hover, .dash-nav-item.active { color: var(--primary); }
+        
+        .dash-main { flex: 1; padding: 60px; background: #0d0d0d; }
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+        .dash-welcome h1 { font-family: 'Syncopate', sans-serif; font-size: 1.8rem; margin-bottom: 10px; letter-spacing: 1px; }
+        .dash-welcome p { color: rgba(255,255,255,0.5); }
+        
+        .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-bottom: 60px; }
+        .stat-card { background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .stat-card h4 { color: rgba(255,255,255,0.4); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .stat-card .value { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+        
+        .dash-section { background: rgba(255,255,255,0.03); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .section-header h2 { font-family: 'Syncopate', sans-serif; font-size: 1.1rem; }
+        
+        .order-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: center; font-size: 0.9rem; }
+        .order-row:last-child { border-bottom: none; }
+        .status-pill { padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .status-processing { background: rgba(212, 27, 27, 0.1); color: var(--primary); }
+        
+        .btn-logout { margin-top: auto; color: rgba(255,255,255,0.3); cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; transition: 0.3s; }
+        .btn-logout:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="dash-container">
+        <aside class="dash-sidebar">
+            <div class="dash-logo">DEVIL'S DEN</div>
+            <nav class="dash-nav">
+                <a href="#" class="dash-nav-item active"><i data-lucide="layout-dashboard"></i> Overview</a>
+                <a href="#" class="dash-nav-item"><i data-lucide="shopping-bag"></i> My Orders</a>
+                <a href="#" class="dash-nav-item"><i data-lucide="heart"></i> Wishlist</a>
+                <a href="#" class="dash-nav-item"><i data-lucide="settings"></i> Studio Settings</a>
+            </nav>
+            <div class="btn-logout" id="logoutBtn">
+                <i data-lucide="log-out"></i> ARCHIVE SESSION
+            </div>
+        </aside>
+        
+        <main class="dash-main">
+            <header class="dash-header">
+                <div class="dash-welcome">
+                    <h1 id="welcomeText">WELCOME, ARCHITECT</h1>
+                    <p>Your institutional status: <span style="color: #000; font-weight: 700;">ELITE MEMBER</span></p>
+                </div>
+                <div class="dash-user-pill" style="display: flex; align-items: center; gap: 15px; background: #fff; padding: 10px 20px; border-radius: 50px;">
+                    <div style="width: 35px; height: 35px; background: #000; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.8rem;" id="userInitials">JD</div>
+                    <span style="font-weight: 700; font-size: 0.9rem;" id="userName">John Doe</span>
+                </div>
+            </header>
+            
+            <div class="dash-stats">
+                <div class="stat-card">
+                    <h4>Total Spend</h4>
+                    <div class="value">₹12,499</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Orders Placed</h4>
+                    <div class="value">08</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Studio Credits</h4>
+                    <div class="value">2,500</div>
+                </div>
+            </div>
+            
+            <section class="dash-section">
+                <div class="section-header">
+                    <h2>RECENT ARCHIVE</h2>
+                    <a href="#" style="font-size: 0.7rem; font-weight: 900; color: #000; text-decoration: none;">VIEW ALL</a>
+                </div>
+                <div class="order-list">
+                    <div class="order-row" style="color: #888; font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;">
+                        <span>Item</span>
+                        <span>Date</span>
+                        <span>Amount</span>
+                        <span>Status</span>
+                    </div>
+                    <div class="order-row">
+                        <span style="font-weight: 700;">Onyx Core Tee (XL)</span>
+                        <span>Oct 24, 2024</span>
+                        <span>₹449</span>
+                        <span><span class="status-pill status-processing">Processing</span></span>
+                    </div>
+                    <div class="order-row">
+                        <span style="font-weight: 700;">Shadow Tech Pullover (L)</span>
+                        <span>Oct 12, 2024</span>
+                        <span>₹1,199</span>
+                        <span><span class="status-pill" style="background: #e8f5e9; color: #4caf50;">Dispatched</span></span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (!user) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('welcomeText').innerText = `WELCOME, ${user.fullname.split(' ')[0].toUpperCase()}`;
+            document.getElementById('userName').innerText = user.fullname;
+            document.getElementById('userInitials').innerText = user.fullname.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+        
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

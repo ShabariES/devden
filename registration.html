@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIL'S DEN - Join the Elite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        :root {
+            --primary: #d41b1b;
+            --secondary: #8b0000;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body { 
+            background: var(--black); 
+            color: var(--white); 
+            height: 100vh; 
+            overflow: hidden; 
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .reg-container { 
+            display: flex; 
+            height: 100vh; 
+        }
+
+        .reg-visual { 
+            flex: 1.2; 
+            background: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80') center/cover; 
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .reg-visual::after { 
+            content: ''; 
+            position: absolute; 
+            inset: 0; 
+            background: linear-gradient(to left, rgba(10, 10, 10, 0.8), transparent), 
+                        linear-gradient(to bottom, var(--secondary), transparent); 
+            opacity: 0.8;
+        }
+
+        .reg-visual-content { 
+            position: absolute; 
+            bottom: 80px; 
+            left: 80px; 
+            z-index: 2; 
+            max-width: 500px; 
+        }
+
+        .reg-visual-content h1 { 
+            font-family: 'Syncopate', sans-serif; 
+            font-size: 4rem; 
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px; 
+            letter-spacing: -2px;
+            text-transform: uppercase;
+        }
+
+        .reg-visual-content p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        .reg-form-side { 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 60px; 
+            background: #0d0d0d;
+            position: relative;
+        }
+
+        .reg-form-side::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .reg-card { 
+            width: 100%; 
+            max-width: 420px; 
+            z-index: 1;
+        }
+
+        .reg-header { margin-bottom: 40px; }
+        .reg-header h2 { 
+            font-family: 'Syncopate', sans-serif; 
+            font-size: 1.8rem; 
+            margin-bottom: 12px; 
+            letter-spacing: 2px;
+        }
+        .reg-header p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+        
+        .form-group { margin-bottom: 25px; }
+        .form-group label { 
+            display: block; 
+            font-weight: 700; 
+            font-size: 0.75rem; 
+            margin-bottom: 12px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .reg-input { 
+            width: 100%; 
+            padding: 18px 22px; 
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border); 
+            border-radius: 12px; 
+            font-family: 'Outfit', sans-serif; 
+            color: #fff;
+            outline: none; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        .reg-input:focus { 
+            border-color: var(--primary); 
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 0 20px rgba(212, 27, 27, 0.15); 
+        }
+
+        .reg-input::placeholder {
+            color: rgba(255,255,255,0.2);
+        }
+        
+        .btn-reg { 
+            width: 100%; 
+            padding: 20px; 
+            background: var(--primary); 
+            color: #fff; 
+            border: none; 
+            border-radius: 12px; 
+            font-family: 'Syncopate', sans-serif; 
+            font-weight: 700; 
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer; 
+            margin-top: 10px; 
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+        }
+
+        .btn-reg:hover { 
+            background: #f02424;
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 35px rgba(212, 27, 27, 0.3); 
+        }
+        
+        .reg-footer { 
+            margin-top: 40px; 
+            text-align: center; 
+            font-size: 0.85rem; 
+            color: rgba(255,255,255,0.4); 
+        }
+
+        .reg-footer a { 
+            color: var(--primary); 
+            font-weight: 700; 
+            text-decoration: none; 
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .reg-footer a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .divider {
+            margin: 35px 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+        }
+
+        .divider-line {
+            flex: 1; 
+            height: 1px; 
+            background: var(--glass-border);
+        }
+
+        .divider-text {
+            font-size: 0.65rem; 
+            color: rgba(255,255,255,0.3); 
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 1024px) {
+            .reg-visual { flex: 1; }
+            .reg-visual-content h1 { font-size: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .reg-visual { display: none; }
+            .reg-form-side { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reg-container">
+        <div class="reg-visual">
+            <div class="reg-visual-content">
+                <h1>JOIN THE<br>ARCHITECTS</h1>
+                <p>Unlock early access to drops, exclusive studio features, and institutional-grade perks.</p>
+            </div>
+        </div>
+        <div class="reg-form-side">
+            <div class="reg-card">
+                <div class="reg-header">
+                    <h2>CREATE ACCOUNT</h2>
+                    <p>Enter your details to join the elite community.</p>
+                </div>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullname" class="reg-input" placeholder="e.g. John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" class="reg-input" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" class="reg-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-reg">INITIALIZE ACCESS</button>
+                </form>
+
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-text">OR CONTINUE WITH</span>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div id="googleBtn" style="display: flex; justify-content: center;"></div>
+
+                <div class="reg-footer">
+                    Already an architect? <a href="login.html">SIGN IN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function handleCredentialResponse(response) {
+            fetch('/api/google-login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: response.credential })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Google Auth Failed: ' + data.message);
+                }
+            })
+            .catch(err => console.error('Error:', err));
+        }
+
+        window.onload = function () {
+            google.accounts.id.initialize({
+                client_id: "408241181373-pi1t5jhsc8osii2rosp5pld0taf1itia.apps.googleusercontent.com",
+                callback: handleCredentialResponse
+            });
+            google.accounts.id.renderButton(
+                document.getElementById("googleBtn"),
+                { theme: "outline", size: "large", text: "signup_with", shape: "pill" }
+            );
+        }
+        
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ fullname, email, password })
+                });
+                
+                const data = await response.json();
+                if (response.ok) {
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection to backend failed. Ensure server is running.');
+            }
+        });
+    </script>
+</body>
+</html>
