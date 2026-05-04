@@ -2808,3 +2808,81 @@ body.loaded {
     position: relative;
     overflow: hidden;
 }
+
+/* ==========================================================================
+   ULTIMATE RESPONSIVENESS OVERHAUL (ALL DEVICES)
+   ========================================================================== */
+
+/* 1. Large Screen Optimization (> 1440px) */
+@media (min-width: 1440px) {
+    .container { max-width: 1320px !important; }
+    .hero-content-left h1 { font-size: clamp(4rem, 8vw, 6rem); }
+}
+
+/* 2. Standard Desktop / Laptop (1025px - 1440px) */
+@media (max-width: 1440px) {
+    .hero-content-left h1 { font-size: 4.5rem; }
+}
+
+/* 3. Small Laptop / Large Tablet (769px - 1024px) */
+@media (max-width: 1024px) {
+    :root { --side-nav-w: 0px; }
+    .master-container { padding-left: 0; }
+    .side-bar { transform: translateX(-100%); transition: var(--transition-slow); }
+    .side-bar.active { transform: translateX(0); }
+    
+    .top-nav { padding: 0 40px; }
+    .nav-links-wrap { gap: 25px; }
+    
+    .hero-3d { height: 850px; }
+    .hero-large-text { font-size: 25vw; top: 35%; }
+    .hero-content-left { left: 40px; width: 450px; }
+    
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 4. Standard Tablet (481px - 768px) */
+@media (max-width: 768px) {
+    .top-nav { height: 75px; padding: 0 25px; }
+    .nav-links-wrap { display: none; } /* Switch to mobile menu logic */
+    
+    .hero-3d { height: auto; padding: 120px 20px 60px; flex-direction: column; }
+    .hero-content-left { position: static; width: 100%; text-align: center; margin-bottom: 40px; }
+    .hero-content-left h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+    .hero-price-line { justify-content: center; }
+    
+    .hero-image-wrap { position: relative; width: 100%; height: 350px; top: 0; margin-left: 0; }
+    #hero3DImg { width: 80%; max-width: 400px; }
+    
+    .beats-preview-card { position: static; margin: 40px auto; width: 95%; transform: none !important; }
+    
+    .section-categories { padding: 80px 0; }
+    .section-head h2 { font-size: 2.5rem !important; }
+    
+    .category-grid { grid-template-columns: 1fr; gap: 15px; }
+    
+    .cart-drawer, #wishlistDrawer { width: 100% !important; right: -100% !important; }
+}
+
+/* 5. Mobile (Portrait) (< 480px) */
+@media (max-width: 480px) {
+    .top-nav { padding: 0 15px; }
+    .nav-tools { gap: 12px; }
+    
+    .hero-content-left h1 { font-size: 2.2rem; }
+    .hero-content-left h2 { font-size: 0.7rem; margin-bottom: 10px; }
+    
+    .rebel-card { min-width: 285px !important; width: 285px !important; flex: 0 0 285px !important; }
+    .rebel-img-wrap { height: 340px !important; }
+    
+    .toast-container { width: 90%; right: 5%; top: 15px; }
+    .toast { padding: 15px 20px; font-size: 0.75rem; }
+    
+    .section-head h2 { font-size: 1.8rem !important; }
+}
+
+/* 6. Fix for iPhone Notch & Safe Areas */
+@supports (padding: env(safe-area-inset-top)) {
+    .top-nav { padding-top: env(safe-area-inset-top); height: calc(75px + env(safe-area-inset-top)); }
+    .side-bar { padding-top: env(safe-area-inset-top); }
+}
